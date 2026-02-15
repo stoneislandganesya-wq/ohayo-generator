@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>おはようVTuberジェネレーター</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="header">おはようVTuberジェネレーター</div>
+
+  <div class="container">
+    <div class="main-layout">
+
+    <!-- プレビュー（常に表示） -->
+    <div class="preview-column">
+      <div class="preview-section">
+        <div class="canvas-wrapper">
+          <canvas id="previewCanvas" width="1200" height="1600"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-column">
+
+    <!-- 背景 -->
+    <div class="section">
+      <div class="section-title">背景</div>
+      <div id="bgPresets">
+        <button class="btn btn-preset active" data-bg="asayake">朝焼け</button>
+        <button class="btn btn-preset" data-bg="aozora">青空</button>
+        <button class="btn btn-preset" data-bg="yoake">夜明け</button>
+        <button class="btn btn-preset" data-bg="hoshizora">星空</button>
+        <button class="btn btn-random" id="bgRandomBtn">ランダム</button>
+      </div>
+      <div style="margin-top: 8px;">
+        <span class="label-text">パステル:</span>
+        <button class="btn btn-preset btn-color" data-bg="pastel_pink" style="--dot-color: #ffd1dc;">ピンク</button>
+        <button class="btn btn-preset btn-color" data-bg="pastel_blue" style="--dot-color: #b8d4e3;">青</button>
+        <button class="btn btn-preset btn-color" data-bg="pastel_yellow" style="--dot-color: #fff3b0;">黄色</button>
+        <button class="btn btn-preset btn-color" data-bg="pastel_green" style="--dot-color: #b8e6c8;">緑</button>
+        <button class="btn btn-preset btn-color" data-bg="pastel_red" style="--dot-color: #f4a7a7;">赤</button>
+      </div>
+      <div style="margin-top: 8px;">
+        <label class="btn btn-upload">
+          背景をアップロード
+          <input type="file" id="bgUpload" accept="image/*">
+        </label>
+      </div>
+    </div>
+
+    <!-- キャラ画像 -->
+    <div class="section">
+      <div class="section-title">キャラ画像</div>
+      <label class="btn btn-upload">
+        立ち絵をアップロード
+        <input type="file" id="charaUpload" accept="image/png,image/webp,image/gif">
+      </label>
+      <button class="btn btn-preset" id="charaClearBtn" style="margin-left: 8px;">クリア</button>
+      <div class="slider-group">
+        <label>X位置:</label>
+        <input type="range" id="charaX" min="0" max="100" value="50">
+        <span class="slider-value" id="charaXVal">50</span>
+      </div>
+      <div class="slider-group">
+        <label>Y位置:</label>
+        <input type="range" id="charaY" min="0" max="100" value="70">
+        <span class="slider-value" id="charaYVal">70</span>
+      </div>
+      <div class="slider-group">
+        <label>サイズ:</label>
+        <input type="range" id="charaSize" min="30" max="150" value="80">
+        <span class="slider-value" id="charaSizeVal">80%</span>
+      </div>
+      <div class="slider-group">
+        <label>回転:</label>
+        <input type="range" id="charaRotation" min="-180" max="180" value="0">
+        <span class="slider-value" id="charaRotVal">0°</span>
+      </div>
+    </div>
+
+    <!-- 文字画像 -->
+    <div class="section">
+      <div class="section-title">文字画像</div>
+      <div style="margin-bottom: 10px;">
+        <span class="label-text">テンプレート:</span>
+        <button class="btn btn-preset" data-textpreset="ohayo">おはよう</button>
+        <button class="btn btn-preset" data-textpreset="fight">ファイト</button>
+        <button class="btn btn-preset" data-textpreset="oshitene">推してね</button>
+      </div>
+      <label class="btn btn-upload">
+        文字画像をアップロード
+        <input type="file" id="textImgUpload" accept="image/png,image/webp,image/gif">
+      </label>
+      <button class="btn btn-random" id="textImgRandomBtn" style="margin-left: 8px;">ランダム</button>
+      <div class="material-list" id="textImgList"></div>
+      <div class="slider-group">
+        <label>X位置:</label>
+        <input type="range" id="textImgX" min="0" max="100" value="50">
+        <span class="slider-value" id="textImgXVal">50</span>
+      </div>
+      <div class="slider-group">
+        <label>Y位置:</label>
+        <input type="range" id="textImgY" min="0" max="100" value="10">
+        <span class="slider-value" id="textImgYVal">10</span>
+      </div>
+      <div class="slider-group">
+        <label>サイズ:</label>
+        <input type="range" id="textImgSize" min="20" max="120" value="60">
+        <span class="slider-value" id="textImgSizeVal">60%</span>
+      </div>
+      <div class="slider-group">
+        <label>回転:</label>
+        <input type="range" id="textImgRotation" min="-45" max="45" value="0">
+        <span class="slider-value" id="textImgRotVal">0°</span>
+      </div>
+    </div>
+
+    <!-- フレーム -->
+    <div class="section">
+      <div class="section-title">フレーム</div>
+      <div id="framePresets">
+        <button class="btn btn-preset active" data-frame="none">なし</button>
+        <button class="btn btn-preset" data-frame="star">星</button>
+        <button class="btn btn-preset" data-frame="smartphone">スマホ</button>
+        <button class="btn btn-preset" data-frame="cheki">チェキ</button>
+        <button class="btn btn-random" id="frameRandomBtn">ランダム</button>
+      </div>
+      <div style="margin-top: 6px;">
+        <span class="label-text">二重線:</span>
+        <button class="btn btn-preset btn-color" data-frame="double_pink" style="--dot-color: #ff7eb3;">ピンク</button>
+        <button class="btn btn-preset btn-color" data-frame="double_blue" style="--dot-color: #64b4ff;">青</button>
+        <button class="btn btn-preset btn-color" data-frame="double_yellow" style="--dot-color: #f0c832;">黄</button>
+        <button class="btn btn-preset btn-color" data-frame="double_green" style="--dot-color: #64c882;">緑</button>
+        <button class="btn btn-preset btn-color" data-frame="double_red" style="--dot-color: #e65050;">赤</button>
+      </div>
+      <div style="margin-top: 8px;">
+        <label class="btn btn-upload">
+          フレームをアップロード
+          <input type="file" id="frameUpload" accept="image/png,image/webp">
+        </label>
+      </div>
+    </div>
+
+    <!-- ツイート文 -->
+    <div class="section">
+      <div class="section-title">ツイート文</div>
+      <div style="margin-bottom: 8px;">
+        <span class="label-text">カテゴリ:</span>
+        <button class="btn btn-preset active" data-tweetcat="ohayo">おはよう</button>
+        <button class="btn btn-preset" data-tweetcat="fight">ファイト</button>
+        <button class="btn btn-preset" data-tweetcat="oshitene">推してね</button>
+        <button class="btn btn-preset" data-tweetcat="other">その他</button>
+      </div>
+      <button class="btn btn-random" id="tweetRegenBtn">文章を再生成</button>
+      <div style="margin-top: 10px;">
+        <textarea class="tweet-area" id="tweetText" rows="3"></textarea>
+        <div class="tweet-hint">※ 直接編集OK。画像には含まれません（Xに貼り付け用）</div>
+      </div>
+    </div>
+
+    <!-- 出力 -->
+    <div class="output-section">
+      <button class="btn btn-action" id="downloadBtn">画像ダウンロード</button>
+      <button class="btn btn-action" id="copyImgBtn">画像をコピー</button>
+      <button class="btn btn-action" id="copyBtn">テキストコピー</button>
+    </div>
+
+    </div><!-- /controls-column -->
+    </div><!-- /main-layout -->
+  </div>
+
+  <!-- コピー通知 -->
+  <div class="copy-toast" id="copyToast">コピーしました！</div>
+
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

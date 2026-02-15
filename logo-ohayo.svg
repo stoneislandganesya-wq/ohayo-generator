@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+  <defs>
+    <!-- テキスト用グラデーション -->
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700"/>
+      <stop offset="40%" style="stop-color:#FFA500"/>
+      <stop offset="100%" style="stop-color:#FF5500"/>
+    </linearGradient>
+    <!-- 太陽記号用グラデーション -->
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700"/>
+      <stop offset="50%" style="stop-color:#FFA500"/>
+      <stop offset="100%" style="stop-color:#FF6B00"/>
+    </linearGradient>
+    <!-- 光の放射グラデーション -->
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFD700; stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#FFD700; stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 光の放射（背景エフェクト） -->
+  <circle cx="400" cy="150" r="220" fill="url(#glowGrad)"/>
+
+  <!-- ステッカー影（底部に薄い影） -->
+  <text x="403" y="193" text-anchor="middle"
+        font-family="'ラグランパンチ', 'Raglan Punch', 'M PLUS Rounded 1c', 'Rounded Mplus 1c Bold', sans-serif"
+        font-size="120" font-weight="900"
+        fill="rgba(0,0,0,0.08)" opacity="0.5">
+    おはよう!
+  </text>
+
+  <!-- ステッカー白フチ（テキスト） -->
+  <text x="400" y="190" text-anchor="middle"
+        font-family="'ラグランパンチ', 'Raglan Punch', 'M PLUS Rounded 1c', 'Rounded Mplus 1c Bold', sans-serif"
+        font-size="120" font-weight="900"
+        stroke="white" stroke-width="18" stroke-linejoin="round"
+        fill="white"
+        paint-order="stroke">
+    おはよう!
+  </text>
+
+  <!-- テキスト本体（グラデーション） -->
+  <text x="400" y="190" text-anchor="middle"
+        font-family="'ラグランパンチ', 'Raglan Punch', 'M PLUS Rounded 1c', 'Rounded Mplus 1c Bold', sans-serif"
+        font-size="120" font-weight="900"
+        fill="url(#textGrad)">
+    おはよう!
+  </text>
+
+  <!-- 太陽記号1（左上） -->
+  <text x="105" y="105" text-anchor="middle"
+        font-size="55" fill="url(#sunGrad)" stroke="white" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+    ☀
+  </text>
+
+  <!-- 太陽記号2（右上） -->
+  <text x="695" y="90" text-anchor="middle"
+        font-size="45" fill="url(#sunGrad)" stroke="white" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+    ☀
+  </text>
+
+  <!-- 太陽記号3（左下・小さめ） -->
+  <text x="150" y="260" text-anchor="middle"
+        font-size="35" fill="url(#sunGrad)" stroke="white" stroke-width="3" stroke-linejoin="round" paint-order="stroke">
+    ☀
+  </text>
+
+  <!-- 太陽記号4（右下・小さめ） -->
+  <text x="650" y="250" text-anchor="middle"
+        font-size="35" fill="url(#sunGrad)" stroke="white" stroke-width="3" stroke-linejoin="round" paint-order="stroke">
+    ☀
+  </text>
+
+</svg>
