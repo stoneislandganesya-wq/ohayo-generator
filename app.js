@@ -796,26 +796,66 @@
   // ======== 画像ダウンロード ========
   function downloadImage() {
     canvas.toBlob((blob) => {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
       const now = new Date();
       const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
-      a.download = `ohayo_${dateStr}.png`;
-      a.href = url;
-      a.click();
-      URL.revokeObjectURL(url);
+      const file = new File([blob], `ohayo_${dateStr}.png`, { type: "image/png" });
+
+      // スマホ: Web Share APIで「写真に保存」を可能にする
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({
+          files: [file],
+          title: "おはよう画像",
+        }).catch(() => {
+          // シェアがキャンセルされた場合は通常ダウンロード
+          fallbackDownload(blob, `ohayo_${dateStr}.png`);
+        });
+      } else {
+        // PC: 通常のダウンロード
+        fallbackDownload(blob, `ohayo_${dateStr}.png`);
+      }
     }, "image/png");
+  }
+
+  function fallbackDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.download = filename;
+    a.href = url;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   // ======== 画像コピー ========
   function copyImageToClipboard() {
-    canvas.toBlob((blob) => {
-      const item = new ClipboardItem({ "image/png": blob });
+    // iOS Safari等ではClipboardItem生成にblobを直接渡せないため、
+    // Promiseで渡す方法を使う
+    try {
+      const item = new ClipboardItem({
+        "image/png": canvas.toBlob
+          ? new Promise((resolve) => canvas.toBlob(resolve, "image/png"))
+          : Promise.reject("toBlob not supported"),
+      });
       navigator.clipboard.write([item]).then(() => {
         showToast("画像をコピーしました！");
       }).catch(() => {
-        showToast("コピーに失敗しました");
+        fallbackImageCopy();
       });
+    } catch (e) {
+      fallbackImageCopy();
+    }
+  }
+
+  function fallbackImageCopy() {
+    // コピーできない環境ではシェアにフォールバック
+    canvas.toBlob((blob) => {
+      const file = new File([blob], "ohayo.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "おはよう画像" }).catch(() => {
+          showToast("コピーに失敗しました。長押しで保存してください");
+        });
+      } else {
+        showToast("コピーに失敗しました。長押しで保存してください");
+      }
     }, "image/png");
   }
 
